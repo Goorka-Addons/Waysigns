@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-03 - Dev install: `scripts/deploy-wow.ps1` (copy-based)
+- **Next task:** M0-04 - Declare and fetch the MVP libraries
 
 ## M0 tasks
 
@@ -14,7 +14,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 |---|---|---|---|
 | `[x]` | M0-01 Create the repo and agent instructions | AGENT | 2026-12-01: repo created (GitHub + local), AGENTS.md, design spec, M0 plan. |
 | `[x]` | M0-02 Lint tooling: `scripts/lint.ps1` | AGENT | 2026-12-01: portable luacheck v1.2.0 added; Waysigns clean in PowerShell 5.1, cache reuse verified (workspace commit `1e67283`). |
-| `[ ]` | M0-03 Dev install: `scripts/deploy-wow.ps1` | AGENT | |
+| `[x]` | M0-03 Dev install: `scripts/deploy-wow.ps1` | AGENT | 2026-12-01: marker-protected robocopy deploy added and tested in PowerShell 5.1; Waysigns deployed to Forever (workspace commit `7f3f729`). |
 | `[ ]` | M0-04 Declare and fetch the MVP libraries | AGENT | |
 | `[ ]` | M0-05 Command router and dev probe | AGENT | |
 | `[ ]` | M0-06 Map and minimap pin spike | AGENT | |
@@ -31,8 +31,11 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 - GitHub `Goorka-Addons/Waysigns` has only the initial scaffold commit. Everything after it
   is local until the user explicitly asks to push.
-- Drive D: is exFAT: junctions fail, so `link-wow.ps1` is not usable here; M0-03 adds
-  `deploy-wow.ps1`.
+- Drive D: is exFAT: use `..\scripts\deploy-wow.ps1 -Name Waysigns` instead of junctions.
+  Local Forever and Retail paths are configured in gitignored `workspace.local.json`.
+- Deployment checks passed: excluded development files, repeat copy with zero files copied,
+  marker retention, preservation of unmarked folders, and removal of marked copies. The
+  Forever game copy matches the source; `Libs/` is still missing as expected until M0-04.
 - Lint is available via `..\scripts\lint.ps1 -Name Waysigns`; the pinned Windows executable
   is cached under workspace `.cache/tools/` (not tracked). No Lua installation is required.
 - The two-player network test (M0-12) needs the user's friend (full account, same faction).
