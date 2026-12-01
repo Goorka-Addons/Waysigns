@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: Waysigns
+## Notes: Leave signs in the world for other players.
+## Author: StanislavGoorka
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Misc_QuestionMark
+## SavedVariables: WaysignsDB
+## OptionalDeps: Ace3
+## X-Website: https://github.com/Goorka-Addons/Waysigns
+## X-License: MIT
+
+embeds.xml
+
+Core.lua

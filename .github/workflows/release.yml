@@ -1,0 +1,29 @@
+name: Release
+
+# Pushing a tag like v1.2.3 (release), v1.2.3-beta1 (beta) or v1.2.3-alpha1 (alpha)
+# builds the zip with BigWigs packager and uploads it to every site whose
+# project id is in the TOC (X-Curse-Project-ID, X-Wago-ID, X-WoWI-ID) and
+# whose token secret is set. Without ids/tokens it only creates a GitHub release.
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history for changelog and version
+
+      - name: Package and release
+        uses: BigWigsMods/packager@v2

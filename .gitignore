@@ -1,0 +1,9 @@
+# Libraries are fetched from .pkgmeta externals (packager / fetch-libs.ps1)
+Libs/
+# Packager output
+.release/
+# Editors / OS
+.vscode/
+*.code-workspace
+Thumbs.db
+.DS_Store
