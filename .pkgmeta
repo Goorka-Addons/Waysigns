@@ -19,11 +19,32 @@ externals:
   Libs/AceEvent-3.0:
     url: https://github.com/WoWUIDev/Ace3.git/AceEvent-3.0
     tag: latest
+  Libs/AceTimer-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceTimer-3.0
+    tag: latest
   Libs/AceDB-3.0:
     url: https://github.com/WoWUIDev/Ace3.git/AceDB-3.0
     tag: latest
+  Libs/AceDBOptions-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceDBOptions-3.0
+    tag: latest
   Libs/AceConsole-3.0:
     url: https://github.com/WoWUIDev/Ace3.git/AceConsole-3.0
+    tag: latest
+  Libs/AceComm-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceComm-3.0
+    tag: latest
+  Libs/AceLocale-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceLocale-3.0
+    tag: latest
+  Libs/AceGUI-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceGUI-3.0
+    tag: latest
+  Libs/AceConfig-3.0:
+    url: https://github.com/WoWUIDev/Ace3.git/AceConfig-3.0
+    tag: latest
+  Libs/HereBeDragons:
+    url: https://github.com/Nevcairiel/HereBeDragons.git
     tag: latest
 
 # Dotfiles/dotfolders are excluded automatically.
