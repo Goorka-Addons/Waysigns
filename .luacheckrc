@@ -24,6 +24,7 @@ read_globals = {
 	"LibStub",
 
 	-- WoW Lua extensions
+	"_G",
 	"strtrim", "strsplit", "strjoin", "format", "tinsert", "tremove", "wipe",
 
 	-- Frames / UI

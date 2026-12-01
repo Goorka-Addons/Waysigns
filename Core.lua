@@ -1,9 +1,7 @@
--- Waysigns - core module.
--- Every file receives (addonName, namespace) from the client. Share state via `ns`,
--- never via globals (the only global is the SavedVariables table WaysignsDB).
 local ADDON_NAME, ns = ...
 
 local addon = LibStub("AceAddon-3.0"):NewAddon(ns, ADDON_NAME, "AceConsole-3.0", "AceEvent-3.0")
+ns.commands = {}
 
 -- Compat: C_AddOns.GetAddOnMetadata exists on modern clients; the global is the legacy name.
 local GetAddOnMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
@@ -34,10 +32,20 @@ function addon:PLAYER_ENTERING_WORLD(_event, _isInitialLogin, _isReloadingUi)
 end
 
 function addon:HandleSlashCommand(input)
-	local command = strtrim(input or ""):lower()
-	if command == "" or command == "help" then
-		self:Print(("v%s - commands: /waysigns help"):format(GetAddOnMetadata(ADDON_NAME, "Version") or "?"))
-	else
-		self:Print(("Unknown command: %s"):format(command))
+	local command, rest = strtrim(input or ""):match("^(%S*)%s*(.-)$")
+	command = command:lower()
+	if command ~= "" and command ~= "help" and ns.commands[command] then
+		ns.commands[command](rest)
+		return
 	end
+
+	local names = { "help" }
+	for name in pairs(ns.commands) do
+		if name ~= "help" then
+			names[#names + 1] = name
+		end
+	end
+	table.sort(names)
+	local version = type(GetAddOnMetadata) == "function" and GetAddOnMetadata(ADDON_NAME, "Version") or "?"
+	self:Print(("v%s - commands: /waysigns %s"):format(version or "?", table.concat(names, ", ")))
 end

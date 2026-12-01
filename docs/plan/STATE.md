@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-05 - Command router and dev probe
+- **Next task:** M0-06 - Map and minimap pin spike
 
 ## M0 tasks
 
@@ -16,7 +16,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-02 Lint tooling: `scripts/lint.ps1` | AGENT | 2026-12-01: portable luacheck v1.2.0 added; Waysigns clean in PowerShell 5.1, cache reuse verified (workspace commit `1e67283`). |
 | `[x]` | M0-03 Dev install: `scripts/deploy-wow.ps1` | AGENT | 2026-12-01: marker-protected robocopy deploy added and tested in PowerShell 5.1; Waysigns deployed to Forever (workspace commit `7f3f729`). |
 | `[x]` | M0-04 Declare and fetch the MVP libraries | AGENT | 2026-12-01: MVP libraries declared, fetched (Ace3 Release-r1403, HereBeDragons 2.18-release) and deployed; all load paths verified, lint clean. |
-| `[ ]` | M0-05 Command router and dev probe | AGENT | |
+| `[x]` | M0-05 Command router and dev probe | AGENT | 2026-12-01: command router and nil-safe client probe added; capped history/error logging and read-only position shortcut verified with mocked APIs, lint clean, deployed. |
 | `[ ]` | M0-06 Map and minimap pin spike | AGENT | |
 | `[ ]` | M0-07 Settings panel and Addon Compartment spike | AGENT | |
 | `[ ]` | M0-08 Hidden channel spike | AGENT | |
@@ -29,6 +29,11 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M0-05 adds `/waysigns probe [label]` (last 20 snapshots in `global.dev.probes`) and
+  `/waysigns probe pos` (no SavedVariables writes). Error history is capped at 50 strings
+  of 512 bytes, labels at 128 bytes. Mocked behavioral checks passed using the lint tool's
+  Lua 5.4 runtime; Lua 5.1 lint is clean. Actual client/API results remain pending M0-10.
+  The updated TOC/XML chain contains 58 existing paths, including both new dev files.
 - GitHub `Goorka-Addons/Waysigns` has only the initial scaffold commit. Everything after it
   is local until the user explicitly asks to push.
 - Drive D: is exFAT: use `..\scripts\deploy-wow.ps1 -Name Waysigns` instead of junctions.
