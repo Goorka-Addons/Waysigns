@@ -1,10 +1,8 @@
 # Waysigns - design spec
 
 Condensed, agent-facing version of the design document *"Waysigns - design document i plan
-implementacji"* v1.0 (2026-12-01, Polish PDF, kept outside the repo). Sections marked
-**(verify in M0)** are assumptions that the M0 spikes must confirm or correct. When a spike
-changes an assumption, update this file in the same task and note it in
-`docs/spikes/M0-results.md`.
+implementacji"* v1.0 (2026-12-01, Polish PDF, kept outside the repo). The client
+observations behind the M0 decisions are recorded in `docs/spikes/M0-results.md`.
 
 ## 1. Vision
 
@@ -37,7 +35,8 @@ messages and are stored locally.
 | Minimap pins | yes (option, default on) | |
 | Proximity toast (configurable radius) with vote buttons | yes | |
 | Votes, hide sign, block author, minimum score threshold | yes | |
-| Sync: party/raid, guild, hidden public channel, whispers | yes | |
+| Sync: party/raid, guild, whispers | yes | |
+| Hidden public channel | | Revisit in M6 after a two-player Forever test |
 | Sign book: my signs, nearby, network diagnostics, blocks | yes | |
 | Settings (Settings API via AceConfig), `/waysigns`, Addon Compartment button | yes | |
 | Locales: enUS (base), plPL | yes | deDE, frFR, esES, ruRU via CurseForge |
@@ -82,7 +81,7 @@ Discovering signs:
   still within the radius.
 
 Sign book (`/waysigns`): tabs **My signs**, **Nearby**, **Network** (known signs, peers this
-session, channel state, send queue), **Blocks**.
+session, transport status, send queue), **Blocks**.
 
 ## 5. Sign lifecycle and moderation (start values, tune in alpha)
 
@@ -96,8 +95,8 @@ session, channel state, send queue), **Blocks**.
 | Store limits | 300 signs per map, 5000 total; evict lowest score and oldest first |
 | Votes | 1 vote per character per sign (character hash), max 64 stored votes per sign |
 
-Authenticity: the author field counts as verified only when the record came directly from the
-author (`CHAT_MSG_ADDON` sender == author). Forwarded records are flagged as forwarded.
+Authenticity: the author field counts as verified only when the `CHAT_MSG_ADDON` sender
+matches the author under the identity mapping verified in M3. Forwarded records are flagged as forwarded.
 Tombstones are accepted only from the author. Remaining spoofing risk is acceptable because the
 content comes from the vocabulary anyway.
 
@@ -109,12 +108,11 @@ content comes from the vocabulary anyway.
 | `Modules/Vocab.lua` | Template, word and conjunction tables (IDs only). Text rendering via AceLocale. ID validation. |
 | `Modules/Codec.lua` | Serialize a record to a compact string (<= 255 bytes) and back. Format version. Rejects corrupt data. |
 | `Modules/Store.lua` | Signs bucketed per `uiMapID`, TTL, limits, eviction, votes, tombstones, bucket digest, spatial queries (signs within radius). |
-| `Modules/Channel.lua` | Join the hidden channel after a delay, hide it from chat frames, observe messaging lockdown (queue), feature detection. |
-| `Modules/Comms.lua` | Addon prefix, AceComm (chunking), priority queues, per-sender limits, message type dispatch. |
+| `Modules/Comms.lua` | Addon prefix, AceComm (chunking), priority queues, messaging lockdown, per-sender limits, message type dispatch. |
 | `Modules/Sync.lua` | Digest announcements, reply suppression, whisper reconciliation sessions, propagation of new signs and votes. |
 | `UI/*` | Composer, world map pins, minimap pins (HereBeDragons-Pins), proximity toast, sign book, options (AceConfig -> Settings). |
 
-Transport stack: AceComm + ChatThrottleLib -> PARTY / RAID / GUILD / CHANNEL / WHISPER.
+Transport stack: AceComm + ChatThrottleLib -> PARTY / RAID / GUILD / WHISPER.
 
 ### Repository layout and TOC order
 
@@ -127,13 +125,13 @@ Waysigns/
   Locales/plPL.lua
   Core.lua
   Modules/Vocab.lua Modules/Codec.lua Modules/Store.lua
-  Modules/Channel.lua Modules/Comms.lua Modules/Sync.lua
+  Modules/Comms.lua Modules/Sync.lua
   UI/Composer.lua UI/MapPins.lua UI/Minimap.lua UI/Toast.lua UI/Book.lua UI/Options.lua
   tests/                pure Lua 5.1 tests run outside the game (ignored by .pkgmeta)
   docs/                 design, plans, spike results (ignored by .pkgmeta)
 ```
 
-TOC order: `embeds.xml`, locales, `Core.lua`, modules (Vocab, Codec, Store, Channel, Comms,
+TOC order: `embeds.xml`, locales, `Core.lua`, modules (Vocab, Codec, Store, Comms,
 Sync), UI.
 
 ## 7. Data model (SavedVariables)
@@ -144,16 +142,16 @@ WaysignsDB = { -- AceDB
     version = 1,                          -- migrations in OnInitialize
     signs   = { [uiMapID] = { [id] = Sign } },
     tombs   = { [id] = deletedAt },       -- 30 days retention
-    blocked = { ["Name Suffix"] = true },
+    blocked = { [authorKey] = true },
     hidden  = { [id] = true },
   },
   char    = { mine = { id, ... }, voted = { [id] = 1 | -1 }, lastPlaced = ts },
-  profile = { channels = { party = true, guild = true, public = true }, minimap = true,
+  profile = { channels = { party = true, guild = true }, minimap = true,
               radius = 25, minScore = -2, showAuthor = true, sound = false },
 }
 
 Sign = {
-  id = "k3f9a0qz", a = "Ana Forever",           -- id and author (verify name format in M0)
+  id = "k3f9a0qz", a = authorKey,              -- id and opaque author key
   m = 1437, x = 512, y = 388,                   -- uiMapID, x/y in per-mille of map coords
   c = 1, t1 = 2, w1 = 14, j = 0, t2 = 0, w2 = 0, -- category, templates, words, conjunction
   ts = 1764590000,                              -- GetServerTime()
@@ -163,10 +161,13 @@ Sign = {
 ```
 
 - Sign ID: 8 base36 characters from a hash of author + timestamp + counter.
+- Store `a` as an opaque author key. M3 confirms how to derive and compare keys and
+  address whispers using live sender labels and accepted targets. The solo
+  `CHANNEL` self-echo used the two `UnitFullName("player")` values joined by a space.
 - Position in per-mille of map coordinates (a few yards of precision in a typical zone).
 - Time from `GetServerTime()`, independent of the client clock.
-- During M0 only, spike code may write diagnostics to `WaysignsDB.global.dev`. This key is
-  removed when M0 closes. No migration is needed because nothing has been released yet.
+- Start with AceDB's shared `Default` profile. Per-character state stays in `char`.
+- M0 diagnostics use `WaysignsDB.global.dev`. M0-14 clears that key on initialization.
 
 ## 8. Network protocol
 
@@ -175,7 +176,7 @@ field 2 = protocol version. A SIGN record is about 70 bytes.
 
 | Type | Channel | Format | Purpose |
 |---|---|---|---|
-| `Z` digest | CHANNEL, GUILD | `Z;1;map;count;hash` | Every 5 min and on zone change: "I have N signs for map M, hash H". |
+| `Z` digest | PARTY / RAID, GUILD | `Z;1;map;count;hash` | Every 5 min and on zone change, announce the map bucket count and hash. |
 | `L` list | WHISPER | `L;1;map;id,id,...` (chunked) | Reply from a peer with a different hash: IDs in the bucket. |
 | `G` get | WHISPER | `G;1;id,id,...` | Request missing records. |
 | `S` sign | any | `S;1;id;author;map;x;y;c;t1;w1;j;t2;w2;ts` | New sign (broadcast) or reply to `G`. |
@@ -183,45 +184,57 @@ field 2 = protocol version. A SIGN record is about 70 bytes.
 | `D` delete | any | `D;1;id;ts` | Tombstone. Accepted only from the author. |
 
 Sync (anti-entropy with reply suppression):
-1. Player A enters a zone and announces `Z` for the map on the channel/guild.
+1. Player A enters a zone and announces `Z` for the map through available, enabled group and guild routes.
 2. Peer B with a different hash waits a random 1-6 s. If another peer answers A first, B gives up.
 3. B whispers `L`; A and B exchange `G` / `S` (priority BULK, ChatThrottleLib).
 4. Limit: 1 session per peer pair per map per 10 min; only the current and neighbouring zones.
 
 - Bucket hash: XOR of 32-bit hashes of (id + vote count) of all visible signs of the map
   (`bit` library). The same set gives the same hash.
-- New signs and votes are sent immediately (priority NORMAL) to party, guild and the public
-  channel. Reconciliation uses BULK.
-- Lockdown **(verify in M0)**: before each send check `C_ChatInfo.InChatMessagingLockdown()`
-  (if it exists) and listen to `ADDON_RESTRICTION_STATE_CHANGED`. During lockdown messages are
-  queued and sent afterwards. Both names come from a single source.
+- New signs, votes and tombstones use NORMAL priority on enabled group and guild
+  routes. Reconciliation uses BULK.
+- Check `C_ChatInfo.InChatMessagingLockdown()` before each send and listen for
+  `ADDON_RESTRICTION_STATE_CHANGED`. Both were observed outdoors in Forever. Keep
+  pending sends queued when messaging is restricted or the API state is unreadable.
+  Recheck before resuming, including packets already queued by ChatThrottleLib.
+  M3 must verify the live instance and encounter transitions.
 
 ### Channels
 
 | Channel | Use | Notes |
 |---|---|---|
-| PARTY / RAID | New signs and votes, sync with the group | Always available outside lockdown |
-| GUILD | New signs, digests, sync | Works even with few users |
-| Hidden channel (e.g. `WaysignsNet`) | Public network: digests, new signs | `JoinTemporaryChannel` a few seconds after login, removed from chat frames. Channels are faction-split. Reach in Forever (no realms) **(verify in M0)**. Can be disabled in options. |
-| WHISPER | 1:1 reconciliation sessions | Does not spam public channels |
+| PARTY / RAID | Broadcast records and digests to the current group | Use the applicable route when grouped. M3 validates delivery. |
+| GUILD | Broadcast records and digests to guild peers | Requires guild membership. M3 validates delivery. |
+| WHISPER | 1:1 reconciliation sessions | M3 validates delivery and accepted target formats. |
 
-## 9. API dependencies **(verify in M0)**
+Public-channel activation is deferred. M6 is the first review point for cross-zone
+reach, client visibility and burst delivery, using the N1–N12 checklist. Choose a
+production channel name and supported sync scope if that review approves activation.
+
+## 9. API dependencies
 
 | Need | API |
 |---|---|
-| Player position | `C_Map.GetBestMapForUnit`, `C_Map.GetPlayerMapPosition`; distances via HereBeDragons-2.0 |
-| World map pins | HereBeDragons-Pins-2.0 `AddWorldMapIconMap`, or native `WorldMapFrame:AddDataProvider` + `MapCanvasDataProviderMixin` / `MapCanvasPinMixin` |
-| Minimap pins | HereBeDragons-Pins-2.0 |
-| Comms | `C_ChatInfo.RegisterAddonMessagePrefix`, `C_ChatInfo.SendAddonMessage` via AceComm, `CHAT_MSG_ADDON`; `JoinTemporaryChannel`, `GetChannelName` |
+| Player position | The open-world spike used `C_Map.GetBestMapForUnit` and `C_Map.GetPlayerMapPosition`, with distances from HereBeDragons-2.0. M2 verifies instance behavior and explicitly blocks placement in instances. |
+| World map and minimap pins | HereBeDragons-Pins-2.0. Both pin types, tooltips and reload persistence passed the solo check. |
+| Comms | `C_ChatInfo.RegisterAddonMessagePrefix`, `C_ChatInfo.SendAddonMessage` via AceComm, and `CHAT_MSG_ADDON`. M3 validates the MVP routes and actual server throughput. |
 | Time | `GetServerTime()` |
-| Settings | Settings API through `AceConfigDialog:AddToBlizOptions` |
-| Tooltips / links | `GameTooltip`; quest links via `GetQuestLink` or `C_QuestLog` (beacons, v1.1) |
+| Settings | Register with `AceConfigDialog:AddToBlizOptions`, open via `Settings.OpenToCategory`, and use AceDBOptions for Profiles. |
+| Addon Compartment | Register the `Waysigns_OnAddonCompartmentClick` callback when the production entry is added. |
+| Tooltips | `GameTooltip` for sign pins. Quest-link API checks belong to the v1.1 beacon work. |
 
-Known Forever pitfalls: no `GetSpellInfo` / `GetItemInfo` globals (use `C_Spell` / `C_Item`
-if needed at all), `InterfaceOptions_AddCategory` replaced by Settings, reported AceDB issue
-with unknown `GetCurrentRegion()` (use latest Ace3, test in M0), Addon Compartment needs a
-global function (allowed exception, name prefixed `Waysigns_`). One source says trial and
-Veteran accounts cannot send addon messages.
+### M0 decisions
+
+- Use HereBeDragons for position and distance and HereBeDragons-Pins for both maps.
+  The solo client check covered placement, reload and a walk test.
+- Use AceConfig and the tested Settings and Addon Compartment integration. The
+  bundled Ace3 initialized successfully with the shared `Default` profile on Forever.
+- The solo public-channel check confirmed join, removal from chat windows using
+  `ChatFrame_RemoveChannel`, and self-echo. M3 delivers the group, guild and whisper
+  routes. M6 reviews the public channel and gathers account restriction evidence.
+- Keep the initial 5-minute digest interval, 10-minute per-pair session limit and
+  20-record batch cap. M3 checks real delivery and timing, and M6 tunes the limits
+  during the closed alpha.
 
 ## 10. Performance budget
 
@@ -240,13 +253,13 @@ local commits in this repo and a short in-game test.
 
 | ID | Scope | Days | Done when |
 |---|---|---|---|
-| M0 | Setup and spikes: scaffold, tooling, libraries, in-game spikes (hidden channel join/hide/send/reach between two players, lockdown API, map pins, HereBeDragons on Forever, AceDB region key, settings, compartment). | 2 | Spike results in `docs/spikes/M0-results.md`. Go/no-go for the public channel. |
+| M0 | Setup and spikes: scaffold, tooling, libraries, solo Forever checks and simulated two-client networking. | 2 | Spike results and public-channel decision in `docs/spikes/M0-results.md`. |
 | M1 | Data core: Vocab (IDs, AceLocale enUS/plPL), Codec, Store (buckets, TTL, limits, eviction, votes, tombstones, digest), DB migrations, Lua 5.1 tests in `tests/`. | 3 | Tests pass: codec round-trip, limits, eviction, stable hash for the same set. |
 | M2 | Composer and display: composer, map pins with tooltip and menu, minimap, proximity toast, binding, combat queueing. | 4 | A locally placed sign is visible on map, minimap and toast after `/reload`. |
-| M3 | Network: Comms (prefix, AceComm, per-sender limits, validation), Channel (join, hide, lockdown queue), broadcast S/V/D, Sync (Z/L/G, suppression, sessions). | 5 | Two accounts: sign and vote arrive via party, guild and channel. Missing signs sync after a zone change. |
+| M3 | Network: Comms (AceComm, validation, lockdown queue), group and guild broadcast S/V/D, and Sync (Z/L/G and whisper reconciliation). | 5 | Two accounts verify group and guild broadcasts and whisper recovery after a zone change. Verify remote identity, instance lockdown and throughput in Forever. |
 | M4 | Moderation and options: votes in UI, hiding, blocks, visibility threshold, sign book, AceConfig -> Settings, `/waysigns`, Addon Compartment. | 3 | All options work and survive `/reload`. A blocked author disappears. |
 | M5 | Polish: category icons, sound, texts, memory/CPU profiling, README, CHANGELOG, CurseForge description, screenshots. | 3 | Performance targets met, luacheck clean. |
-| M6 | Closed alpha: 3-6 players (guild), a week of play, tune limits and TTL, fixes. | 1 + a week | No BugSack errors, stable network, no throttling disconnects. |
+| M6 | Closed alpha: 3-6 players (guild), a week of play, tune limits and TTL, fixes. Revisit the public channel after the live checks. | 1 + a week | No BugSack errors, stable network, no throttling disconnects. Record the public-channel review. |
 | M7 | Public beta: tag `v0.9.0-beta1`, release via `release.yml`. The user creates the tag and pushes; the agent prepares CHANGELOG and commands. | - | File on CurseForge (Forever flavor). |
 
 ## 12. In-game test scenarios (reference for later milestones)
@@ -269,7 +282,7 @@ local commits in this repo and a short in-game test.
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Network effect: few users at launch | High | Value from day one in guild and party; gossip keeps signs alive; language-free single network; starter pack (v1.3); promotion. |
-| Hidden channel unavailable or limited in Forever | Medium | M0 spike. Fallback: guild, party, whispers. Channel can be disabled. |
+| Hidden channel unavailable or limited in Forever | Medium | Group, guild and whispers in M3. Review public reach and throughput in M6. |
 | Throttling / disconnects from too many messages | Medium | ChatThrottleLib, BULK priority, reply suppression, session limits, hard record caps. |
 | Spam and trolling | Low | Vocabulary only, votes, per-author limits, blocks, threshold, no forwarding of low-score signs. |
 | API / restriction changes by Blizzard | Medium | Feature detection, lockdown queue, open world only, quick fixes. |

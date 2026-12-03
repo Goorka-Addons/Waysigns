@@ -65,3 +65,22 @@ The two-player observations remain open.
 The snapshot contains no burst measurements. Cross-zone reach (S9), distribution
 delivery (S10), throughput (S12) and account restrictions (S13) still need live
 observations.
+
+## Decision — 2026-12-03
+
+**DEFER.** The user confirmed that M3 will support party/raid, guild and
+whisper. Public-channel activation is deferred until a review in M6 or later.
+S8 passed. S9 cross-zone reach and S12 channel throughput still need live
+evidence. The simulator verifies addon behavior with fixture-defined routing.
+
+- Use the N1–N12 checklist before deciding whether to activate the channel.
+  Check both directions across zones on the same faction, record relog behavior,
+  visibility and account limits, and verify 30-record channel bursts without
+  disconnects. Revisit the production name and scope at that review.
+- M2 uses HereBeDragons and HereBeDragons-Pins and checks placement in instances.
+  M4 uses AceConfig, AceDBOptions and the Addon Compartment. Use the shared
+  AceDB `Default` profile.
+- M3 verifies remote sender labels, accepted whisper targets, distribution
+  delivery, live messaging restrictions and throughput. Start with a
+  20-record reconciliation cap, 5-minute digests and one session per peer pair
+  per map per 10 minutes. Revisit the limits with closed-alpha measurements.

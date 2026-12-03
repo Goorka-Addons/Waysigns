@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-13 - Spike decisions and design update
+- **Next task:** M0-14 - Remove spike code and close M0
 
 ## M0 tasks
 
@@ -24,15 +24,15 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | 2026-12-03: recorded Player A's checks and the available SavedVariables evidence. Guild, dungeon and network measurements remain open. |
 | `[x]` | M0-11 Network test kit | AGENT | 2026-12-03: built and verified the Forever test ZIP and wrote the N1–N12 checklist. |
 | `[x]` | M0-12 Automated network regression tests | AGENT | 2026-12-03: 16 Lua 5.1 checks passed with isolated clients and real Ace3. CI is configured. Live server observations can be gathered separately. |
-| `[~]` | M0-13 Spike decisions and design update | AGENT+USER | 2026-12-03: follow-up solo diagnostics recorded. Public-channel deferral awaits user confirmation. |
+| `[x]` | M0-13 Spike decisions and design update | AGENT+USER | 2026-12-03: user confirmed public-channel deferral. Updated the design with M3 routes and assigned the remaining live checks. |
 | `[ ]` | M0-14 Remove spike code and close M0 | AGENT | |
 
 ## Blockers / notes
 
-- The follow-up solo snapshot confirms public-channel join, chat-frame removal
-  and self-echo. Reach between players and throughput still need live evidence.
-  The M0-13 proposal is to defer activation, implement party/raid, guild and
-  whisper in M3, and revisit the public channel after the N1–N12 live checks.
+- The public channel is deferred to M6 or later. Reach between players and
+  channel throughput still need live evidence from the N1–N12 checklist.
+  M3 covers party/raid, guild and whisper, and verifies sender identity, real
+  delivery, lockdown and throughput on those routes.
 - M0-11 test ZIP: `..\.cache\release\Waysigns-test\Waysigns-test-8dc364c.zip`.
   The BigWigs packager staged revision `8dc364c`. The archive uses the existing
   MVP libraries from the local deployment. Lint passed. All 62 TOC/XML load

@@ -11,10 +11,10 @@ protocol agents follow is in `AGENTS.md` section 1. Current progress: `STATE.md`
 | M0 | Setup and spikes | `M0.md` | in progress |
 | M1 | Data core (Vocab, Codec, Store, tests) | `M1.md` (written in task M1-00) | not started |
 | M2 | Composer and display | written in M2-00 | not started |
-| M3 | Network (Comms, Channel, Sync) | written in M3-00 | not started |
+| M3 | Network (party/raid, guild and whisper) | written in M3-00 | not started |
 | M4 | Moderation and options | written in M4-00 | not started |
 | M5 | Polish | written in M5-00 | not started |
-| M6 | Closed alpha | written in M6-00 | not started |
+| M6 | Closed alpha and public-channel review | written in M6-00 | not started |
 | M7 | Public beta (user tags and pushes) | written in M7-00 | not started |
 
 Plans for M1+ are written only when the previous milestone is done, because spike results
