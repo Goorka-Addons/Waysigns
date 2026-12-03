@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-11 - Network test kit
+- **Next task:** M0-12 - In-game session 2 (with a friend) and results
 
 ## M0 tasks
 
@@ -22,13 +22,18 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. S8 needs M0-10, S9/S10 need M0-12. |
 | `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. S11/S12 need M0-10 and M0-12. |
 | `[x]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | 2026-12-03: recorded Player A's checks and the available SavedVariables evidence. Guild, dungeon and network measurements remain open. |
-| `[ ]` | M0-11 Network test kit | AGENT | |
+| `[x]` | M0-11 Network test kit | AGENT | 2026-12-03: built and verified the Forever test ZIP and wrote the N1–N12 checklist. |
 | `[ ]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | |
 | `[ ]` | M0-13 Spike decisions and design update | AGENT+USER | |
 | `[ ]` | M0-14 Remove spike code and close M0 | AGENT | |
 
 ## Blockers / notes
 
+- M0-11 test ZIP: `..\.cache\release\Waysigns-test\Waysigns-test-8dc364c.zip`.
+  The BigWigs packager staged revision `8dc364c`. The archive uses the existing
+  MVP libraries from the local deployment. Lint passed. All 62 TOC/XML load
+  paths match the source and the installed Forever copy. The ZIP excludes docs
+  and Git metadata. See `docs/spikes/network-test.md` for the network session.
 - M0-09 adds `/waysigns spike lock test` and `/waysigns spike burst` (up to 50
   records or one 600-byte record). `global.dev.lock` keeps 200 observations and
   records command sends skipped during lockdown. `global.dev.burst` keeps 20 send
