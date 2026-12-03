@@ -18,3 +18,4 @@ Dev\Probe.lua
 Dev\MapSpike.lua
 Dev\SettingsSpike.lua
 Dev\ChannelSpike.lua
+Dev\CommsSpike.lua

@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-09 - Lockdown watcher and throughput spike
+- **Next task:** M0-10 - In-game session 1 (solo) and results
 
 ## M0 tasks
 
@@ -20,7 +20,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-06 Map and minimap pin spike | AGENT | 2026-12-03: capped persistent test pins, reusable map/minimap frames and bounded nearest-pin distance sampling added; mocked checks and lint passed, deployed. S5/S6 client checks remain in M0-10. |
 | `[x]` | M0-07 Settings panel and Addon Compartment spike | AGENT | 2026-12-03: Settings, Profiles and Addon Compartment wired; mocked checks and lint passed, deployed. S7 remains in M0-10. |
 | `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. S8 needs M0-10, S9/S10 need M0-12. |
-| `[ ]` | M0-09 Lockdown watcher and throughput spike | AGENT | |
+| `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. S11/S12 need M0-10 and M0-12. |
 | `[ ]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | |
 | `[ ]` | M0-11 Network test kit | AGENT | |
 | `[ ]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | |
@@ -29,6 +29,15 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M0-09 adds `/waysigns spike lock test` and `/waysigns spike burst` (up to 50
+  records or one 600-byte record). `global.dev.lock` keeps 200 observations and
+  records command sends skipped during lockdown. `global.dev.burst` keeps 20 send
+  batches and 50 receive batches with sequence numbers, byte counts and timings.
+  The burst queue guard is verified with AceComm minor 14 and ChatThrottleLib 32.
+  It pauses queued WaysignsB packets during lockdown and resumes them afterward.
+  Integration checks with the bundled libraries verified the 50-record cap,
+  three-chunk reassembly, queue pausing and replay, and missing API/event handling.
+  All 62 load paths match the deployment. S11/S12 still need client evidence.
 - M0-08 adds `/waysigns spike chan` (join, leave, name, ping, auto, quiet and status)
   and `/waysigns spike ping` (party, raid, guild and whisper). The channel defaults
   to `WaysignsDev1`. `global.dev.chan` records raw API results, channel snapshots,
