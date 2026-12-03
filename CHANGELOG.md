@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `/waysigns spike options` and an Addon Compartment entry to test Settings and profiles.
 - Add development map/minimap test pins (`/waysigns spike pin [label]`, `pins clear`)
   and bounded nearest-pin distance sampling (`/waysigns spike dist`).
 - Add `/waysigns probe [label]` for bounded client diagnostics and `/waysigns probe pos`

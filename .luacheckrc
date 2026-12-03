@@ -16,6 +16,7 @@ ignore = {
 -- Globals this addon WRITES. Keep minimal (SavedVariables, SLASH_*, bindings).
 globals = {
 	"WaysignsDB",
+	"Waysigns_OnAddonCompartmentClick",
 }
 
 -- WoW API / Lua extensions this addon READS. Add every new global you use.

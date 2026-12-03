@@ -4,6 +4,7 @@
 ## Author: StanislavGoorka
 ## Version: @project-version@
 ## IconTexture: Interface\Icons\INV_Misc_QuestionMark
+## AddonCompartmentFunc: Waysigns_OnAddonCompartmentClick
 ## SavedVariables: WaysignsDB
 ## OptionalDeps: Ace3, HereBeDragons
 ## X-Website: https://github.com/Goorka-Addons/Waysigns
@@ -15,3 +16,4 @@ Core.lua
 Dev\Dev.lua
 Dev\Probe.lua
 Dev\MapSpike.lua
+Dev\SettingsSpike.lua
