@@ -27,5 +27,5 @@ read_globals = {
 	"strtrim", "strsplit", "strjoin", "format", "tinsert", "tremove", "wipe",
 
 	-- API
-	"C_AddOns", "GetAddOnMetadata", "UnitClass", "UnitLevel",
+	"C_AddOns", "GetAddOnMetadata", "GetServerTime", "UnitClass", "UnitLevel",
 }

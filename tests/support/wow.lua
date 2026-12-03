@@ -193,7 +193,12 @@ local function addApi(client, options)
 	env.GetCurrentRegion = function() return 3 end
 	env.GetCurrentRegionName = function() return "EU" end
 	env.GetTime = function() return world.time end
-	env.GetServerTime = function() return 1764590000 + math.floor(world.time) end
+	if not options.noServerTime then
+		env.GetServerTime = function()
+			if options.clockAfterLogin and not client.loggedIn then return nil end
+			return 1764590000 + math.floor(world.time)
+		end
+	end
 	env.GetFramerate = function() return 60 end
 	env.Ambiguate = function(name) return name end
 	env.InCombatLockdown = function() return client.combat end

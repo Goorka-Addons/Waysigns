@@ -22,7 +22,7 @@ function ns.test(name, fn)
 	end
 end
 
-local suites = { "tests/support/wow.lua", "tests/core.lua", "tests/vocab.lua", "tests/codec.lua" }
+local suites = { "tests/support/wow.lua", "tests/core.lua", "tests/vocab.lua", "tests/codec.lua", "tests/store.lua" }
 for _, path in ipairs(suites) do
 	assert(loadfile(path))(ADDON_NAME, ns)
 end

@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M1 - Data core (`docs/plan/M1.md`)
-- **Next task:** M1-04 - Store signs, enforce limits and evict expired records
+- **Next task:** M1-05 - Apply votes, visibility and author deletions
 
 ## M1 tasks
 
@@ -16,7 +16,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M1-01 Initialize and migrate the versioned SavedVariables | AGENT | 2026-12-03: schema 1 defaults and migration verified with real AceDB. Newer saves are left unopened. Four Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[x]` | M1-02 Define the localized vocabulary | AGENT | 2026-12-03: 20 templates, 150 words, five conjunctions and six categories in enUS and plPL. Nine Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[x]` | M1-03 Implement the protocol codec | AGENT | 2026-12-03: version-1 S/V/D/Z/L/G round trips, malformed input and size boundaries verified. All 13 Lua 5.1 tests and lint passed, deployed to Forever. |
-| `[ ]` | M1-04 Store signs, enforce limits and evict expired records | AGENT | |
+| `[x]` | M1-04 Store signs, enforce limits and evict expired records | AGENT | 2026-12-03: verified placement and receiver limits, deterministic eviction, expiry and reload. All 25 Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[ ]` | M1-05 Apply votes, visibility and author deletions | AGENT+USER | |
 | `[ ]` | M1-06 Add map queries and stable bucket digests | AGENT | |
 | `[ ]` | M1-07 Verify data core and close M1 | AGENT+USER | |
@@ -42,6 +42,10 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M1-05 needs user decisions on conflicting votes and replay after vote-based removal.
+- M1-04 applies the 30-second local cooldown and 20-sign character limit to
+  placement. Incoming signs are checked against the author's stored records and
+  rejected if their placement timestamp is ahead of server time.
 - M0-14: the user confirmed `/reload` followed by `/waysigns` printed help
   without a Lua error. SHA256 matched all 60 deployed files.
 - The public channel is deferred to M6 or later. Reach between players and
