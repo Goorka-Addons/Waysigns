@@ -7,9 +7,16 @@ local libraries = {
 	"AceEvent-3.0/AceEvent-3.0.lua",
 	"AceDB-3.0/AceDB-3.0.lua",
 	"AceConsole-3.0/AceConsole-3.0.lua",
+	"AceLocale-3.0/AceLocale-3.0.lua",
 	"AceComm-3.0/ChatThrottleLib.lua",
 	"AceComm-3.0/AceComm-3.0.lua",
 }
+
+local addonSources = {}
+for line in io.lines("Waysigns.toc") do
+	local path = line:match("^([^#]+%.lua)%s*$")
+	if path then addonSources[#addonSources + 1] = path:gsub("\\", "/") end
+end
 
 local World, Client = {}, {}
 World.__index, Client.__index = World, Client
@@ -182,7 +189,7 @@ local function addApi(client, options)
 	env.UnitClass = function() return "Warrior", "WARRIOR" end
 	env.UnitRace = function() return "Human", "Human" end
 	env.UnitFactionGroup = function() return client.faction end
-	env.GetLocale = function() return "enUS" end
+	env.GetLocale = function() return options.locale or "enUS" end
 	env.GetCurrentRegion = function() return 3 end
 	env.GetCurrentRegionName = function() return "EU" end
 	env.GetTime = function() return world.time end
@@ -249,7 +256,9 @@ function World:connect(name, options, addonFiles)
 	for _, file in ipairs(libraries) do
 		setfenv(assert(loadfile(ns.libs .. "/" .. file)), env)()
 	end
-	setfenv(assert(loadfile("Core.lua")), env)(ADDON_NAME, client.addon)
+	for _, file in ipairs(addonSources) do
+		setfenv(assert(loadfile(file)), env)(ADDON_NAME, client.addon)
+	end
 	for _, file in ipairs(addonFiles or {}) do
 		setfenv(assert(loadfile(file)), env)(ADDON_NAME, client.addon)
 	end

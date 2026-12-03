@@ -11,4 +11,8 @@
 
 embeds.xml
 
+Locales\enUS.lua
+Locales\plPL.lua
+
 Core.lua
+Modules\Vocab.lua
