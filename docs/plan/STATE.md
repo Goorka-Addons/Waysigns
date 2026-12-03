@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-06 - Map and minimap pin spike
+- **Next task:** M0-07 - Settings panel and Addon Compartment spike
 
 ## M0 tasks
 
@@ -17,7 +17,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-03 Dev install: `scripts/deploy-wow.ps1` | AGENT | 2026-12-01: marker-protected robocopy deploy added and tested in PowerShell 5.1; Waysigns deployed to Forever (workspace commit `7f3f729`). |
 | `[x]` | M0-04 Declare and fetch the MVP libraries | AGENT | 2026-12-01: MVP libraries declared, fetched (Ace3 Release-r1403, HereBeDragons 2.18-release) and deployed; all load paths verified, lint clean. |
 | `[x]` | M0-05 Command router and dev probe | AGENT | 2026-12-01: command router and nil-safe client probe added; capped history/error logging and read-only position shortcut verified with mocked APIs, lint clean, deployed. |
-| `[ ]` | M0-06 Map and minimap pin spike | AGENT | |
+| `[x]` | M0-06 Map and minimap pin spike | AGENT | 2026-12-03: capped persistent test pins, reusable map/minimap frames and bounded nearest-pin distance sampling added; mocked checks and lint passed, deployed. S5/S6 client checks remain in M0-10. |
 | `[ ]` | M0-07 Settings panel and Addon Compartment spike | AGENT | |
 | `[ ]` | M0-08 Hidden channel spike | AGENT | |
 | `[ ]` | M0-09 Lockdown watcher and throughput spike | AGENT | |
@@ -29,6 +29,16 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M0-06 adds `/waysigns spike pin [label]`, `/waysigns spike pins clear` and
+  `/waysigns spike dist` (toggle, 0.5 s, auto-stop after 60 s). `global.dev.pins` keeps
+  10 pins with C_Map/HBD position evidence and registration results; `global.dev.dist`
+  keeps 120 nearest-pin samples. Map and minimap use separate reusable 16x16 frames
+  (at most 20), restored on enable; clearing pins or disabling stops the ticker.
+  Mocked checks cover signatures, caps, pooling, tooltips, nearest distance, timer
+  lifecycle, reload restoration and unavailable/failing APIs. Lua 5.1 lint is clean;
+  all 59 TOC/XML paths exist and all 63 deployed files match source SHA256.
+  S5/S6 remain unverified in the client until M0-10. Later spikes can extend
+  `ns.dev.spikes` without replacing the `/waysigns spike` dispatcher.
 - M0-05 adds `/waysigns probe [label]` (last 20 snapshots in `global.dev.probes`) and
   `/waysigns probe pos` (no SavedVariables writes). Error history is capped at 50 strings
   of 512 bytes, labels at 128 bytes. Mocked behavioral checks passed using the lint tool's
