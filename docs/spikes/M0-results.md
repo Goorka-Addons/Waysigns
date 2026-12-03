@@ -49,3 +49,19 @@ The live statuses above remain based on evidence from Forever.
 The suite is now the prerequisite for M0-13. The live checklist remains available
 for a session with a second player before enabling any feature that needs the
 missing evidence.
+
+## Follow-up solo diagnostics — 2026-12-03
+
+A later SavedVariables snapshot adds the following live evidence from Player A.
+The two-player observations remain open.
+
+| Spike | Updated status | Observation |
+|---|---|---|
+| S2 | Pass | AceDB reported the shared `Default` profile. |
+| S3 | Partial | Each self-echo sender matched the two values from `UnitFullName("player")` joined by a space. The second value differed from both realm-name APIs. Remote sender labels and whisper targets remain unverified. |
+| S8 | Pass | `JoinTemporaryChannel` returned success. The channel had a local ID. After `ChatFrame_RemoveChannel`, all 10 inspected chat windows omitted it. Three successful `CHANNEL` sends each produced one matching self-echo. |
+| S11 | Partial | `ADDON_RESTRICTION_STATE_CHANGED` fired outdoors. `C_ChatInfo.InChatMessagingLockdown()` returned `false` in the recorded observations. Instance and encounter transitions remain unverified. |
+
+The snapshot contains no burst measurements. Cross-zone reach (S9), distribution
+delivery (S10), throughput (S12) and account restrictions (S13) still need live
+observations.
