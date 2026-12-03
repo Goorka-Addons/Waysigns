@@ -16,3 +16,4 @@ Locales\plPL.lua
 
 Core.lua
 Modules\Vocab.lua
+Modules\Codec.lua

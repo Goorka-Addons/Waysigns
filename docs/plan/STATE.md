@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M1 - Data core (`docs/plan/M1.md`)
-- **Next task:** M1-03 - Implement the protocol codec
+- **Next task:** M1-04 - Store signs, enforce limits and evict expired records
 
 ## M1 tasks
 
@@ -15,7 +15,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M1-00 Write and review the detailed M1 plan | AGENT+USER | 2026-12-03: user approved the plan and the proposed data and protocol rules. |
 | `[x]` | M1-01 Initialize and migrate the versioned SavedVariables | AGENT | 2026-12-03: schema 1 defaults and migration verified with real AceDB. Newer saves are left unopened. Four Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[x]` | M1-02 Define the localized vocabulary | AGENT | 2026-12-03: 20 templates, 150 words, five conjunctions and six categories in enUS and plPL. Nine Lua 5.1 tests and lint passed, deployed to Forever. |
-| `[ ]` | M1-03 Implement the protocol codec | AGENT | |
+| `[x]` | M1-03 Implement the protocol codec | AGENT | 2026-12-03: version-1 S/V/D/Z/L/G round trips, malformed input and size boundaries verified. All 13 Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[ ]` | M1-04 Store signs, enforce limits and evict expired records | AGENT | |
 | `[ ]` | M1-05 Apply votes, visibility and author deletions | AGENT+USER | |
 | `[ ]` | M1-06 Add map queries and stable bucket digests | AGENT | |
