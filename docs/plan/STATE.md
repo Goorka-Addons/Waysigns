@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-10 - In-game session 1 (solo) and results
+- **Next task:** M0-11 - Network test kit
 
 ## M0 tasks
 
@@ -21,7 +21,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-07 Settings panel and Addon Compartment spike | AGENT | 2026-12-03: Settings, Profiles and Addon Compartment wired; mocked checks and lint passed, deployed. S7 remains in M0-10. |
 | `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. S8 needs M0-10, S9/S10 need M0-12. |
 | `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. S11/S12 need M0-10 and M0-12. |
-| `[ ]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | |
+| `[x]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | 2026-12-03: recorded Player A's checks and the available SavedVariables evidence. Guild, dungeon and network measurements remain open. |
 | `[ ]` | M0-11 Network test kit | AGENT | |
 | `[ ]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | |
 | `[ ]` | M0-13 Spike decisions and design update | AGENT+USER | |
@@ -64,8 +64,6 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
   of 512 bytes, labels at 128 bytes. Mocked behavioral checks passed using the lint tool's
   Lua 5.4 runtime; Lua 5.1 lint is clean. Actual client/API results remain pending M0-10.
   The updated TOC/XML chain contains 58 existing paths, including both new dev files.
-- GitHub `Goorka-Addons/Waysigns` has only the initial scaffold commit. Everything after it
-  is local until the user explicitly asks to push.
 - Drive D: is exFAT: use `..\scripts\deploy-wow.ps1 -Name Waysigns` instead of junctions.
   Local Forever and Retail paths are configured in gitignored `workspace.local.json`.
 - Deployment checks passed: excluded development files, repeat copy with zero files copied,
