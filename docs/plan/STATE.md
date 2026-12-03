@@ -38,12 +38,12 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-11 Network test kit | AGENT | 2026-12-03: built and verified the Forever test ZIP and wrote the N1–N12 checklist. |
 | `[x]` | M0-12 Automated network regression tests | AGENT | 2026-12-03: 16 Lua 5.1 checks passed with isolated clients and real Ace3. CI is configured. Live server observations can be gathered separately. |
 | `[x]` | M0-13 Spike decisions and design update | AGENT+USER | 2026-12-03: user confirmed public-channel deferral. Updated the design with M3 routes and assigned the remaining live checks. |
-| `[x]` | M0-14 Remove spike code and close M0 | AGENT | 2026-12-03: removed the spike code, passed lint and Lua 5.1 core tests, and deployed to Forever. In-game smoke test pending. |
+| `[x]` | M0-14 Remove spike code and close M0 | AGENT | 2026-12-03: removed the spike code, passed lint and Lua 5.1 core tests, and deployed to Forever. User confirmed slash help without Lua errors after reload. |
 
 ## Blockers / notes
 
 - M1-00 awaits review of the plan and its proposed data and protocol rules.
-- M0-14 smoke test pending: `/reload`, then `/waysigns` should print help
+- M0-14: the user confirmed `/reload` followed by `/waysigns` printed help
   without a Lua error. SHA256 matched all 60 deployed files.
 - The public channel is deferred to M6 or later. Reach between players and
   channel throughput still need live evidence from the N1–N12 checklist.
