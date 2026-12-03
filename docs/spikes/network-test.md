@@ -1,5 +1,9 @@
 # Waysigns two-player network test
 
+Run this optional session when a second player is available. The [automated suite](../../tests/README.md)
+runs regularly without WoW. Use the live session to observe Forever's routing, account restrictions
+and encounter behavior.
+
 Allow about 45 minutes. Player A is the tester who collects both logs. Player B
 is the test partner. Start with two full accounts on the same faction in WoW:
 Forever. Record Player B's account type for S13. If nobody tests a trial or

@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-12 - In-game session 2 (with a friend) and results
+- **Next task:** M0-13 - Spike decisions and design update
 
 ## M0 tasks
 
@@ -19,20 +19,20 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-05 Command router and dev probe | AGENT | 2026-12-01: command router and nil-safe client probe added; capped history/error logging and read-only position shortcut verified with mocked APIs, lint clean, deployed. |
 | `[x]` | M0-06 Map and minimap pin spike | AGENT | 2026-12-03: capped persistent test pins, reusable map/minimap frames and bounded nearest-pin distance sampling added; mocked checks and lint passed, deployed. S5/S6 client checks remain in M0-10. |
 | `[x]` | M0-07 Settings panel and Addon Compartment spike | AGENT | 2026-12-03: Settings, Profiles and Addon Compartment wired; mocked checks and lint passed, deployed. S7 remains in M0-10. |
-| `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. S8 needs M0-10, S9/S10 need M0-12. |
-| `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. S11/S12 need M0-10 and M0-12. |
+| `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. Live S8–S10 evidence remains partial or pending. |
+| `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. Live S11/S12 evidence remains partial or pending. |
 | `[x]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | 2026-12-03: recorded Player A's checks and the available SavedVariables evidence. Guild, dungeon and network measurements remain open. |
 | `[x]` | M0-11 Network test kit | AGENT | 2026-12-03: built and verified the Forever test ZIP and wrote the N1–N12 checklist. |
-| `[~]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | 2026-12-03: test build and checklist ready. Waiting for the two-player run, observations and SavedVariables. |
+| `[x]` | M0-12 Automated network regression tests | AGENT | 2026-12-03: 16 Lua 5.1 checks passed with isolated clients and real Ace3. CI is configured. Live server observations can be gathered separately. |
 | `[ ]` | M0-13 Spike decisions and design update | AGENT+USER | |
 | `[ ]` | M0-14 Remove spike code and close M0 | AGENT | |
 
 ## Blockers / notes
 
-- M0-12 needs the N1–N12 observations and both SavedVariables files after the
-  session. Save Player B's file as `..\.cache\waysigns-spike\session2-playerB.lua`
-  and collect Player A's game copy after the final `/reload`. The results are
-  needed to evaluate the public channel in M0-13.
+- M0-12 replaces the two-player session as the prerequisite for M0-13. The
+  unverified Forever behavior is listed in `docs/spikes/M0-results.md`. Use the
+  N1–N12 checklist when a partner is available. If live evidence is unavailable
+  at the review, M0-13 will consider deferring public-channel activation.
 - M0-11 test ZIP: `..\.cache\release\Waysigns-test\Waysigns-test-8dc364c.zip`.
   The BigWigs packager staged revision `8dc364c`. The archive uses the existing
   MVP libraries from the local deployment. Lint passed. All 62 TOC/XML load

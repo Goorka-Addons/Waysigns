@@ -11,20 +11,41 @@ Channel join, ping and burst histories are absent from this snapshot.
 |---|---|---|
 | S1 | Pass | Addon loaded and the probes report library versions. The current bundles are suitable for continued testing. |
 | S2 | Pass | The addon initialized AceDB and saved the probes. |
-| S3 | Partial | Local identity was captured. The remote sender format and whisper target remain for M0-12. |
+| S3 | Partial | Local identity was captured. The remote sender format and whisper target still need a live check. |
 | S4 | Partial | C_Map and HereBeDragons reported open-world map 1456 and valid coordinates. Instance behavior remains untested. |
 | S5 | Pass | Player A confirmed the pin checks. SavedVariables contain the test pin after reload. |
 | S6 | Pass | Player A confirmed the walk test. The snapshot contains samples at 0.5-second intervals. |
 | S7 | Pass | Player A confirmed the Settings and Compartment checks. The snapshot records main and Profiles category registration. |
 | S8 | Partial | Player A reported the solo steps worked and the prefix registration returned 0. Join, visibility, send returns and self-echo are unverified in the saved snapshot. |
-| S9 | Pending | Channel reach requires the two-player session. |
-| S10 | Pending | Delivery by distribution requires the two-player session. The guild test was skipped. |
+| S9 | Pending | Actual channel reach requires the two-player session. |
+| S10 | Pending | Actual delivery by distribution requires the two-player session. The guild test was skipped. |
 | S11 | Partial | The restriction event is valid and startup lockdown was false. Dungeon and encounter transitions remain untested. |
 | S12 | Pending | The AceComm receiver registered. The snapshot has no burst timings or counts. |
-| S13 | Pending | Account limitations remain for the two-player session. |
+| S13 | Pending | Account limitations still need a live check. |
 
 The probe found `Settings.OpenToCategory`, `ChatFrame_RemoveChannel` and
 `C_ChatInfo.InChatMessagingLockdown`. It also found the addon message and encounter
 events. Legacy `InterfaceOptions_AddCategory` and `GetAddOnMetadata` were absent.
 Selected library versions were AceDB 40, AceConfigDialog 93, AceComm 14,
 HereBeDragons 35 and HereBeDragons-Pins 17.
+
+## Automated network tests (M0-12)
+
+All 16 tests passed locally in Lua 5.1.5. The fixture runs independent client
+environments with Ace3 `Release-r1403`, including AceComm minor 14 and
+ChatThrottleLib 32. It supplies the WoW APIs, events, time and routing rules.
+The live statuses above remain based on evidence from Forever.
+
+| Spike | Verified in the simulation | Remaining live evidence |
+|---|---|---|
+| S3 | Diagnostics preserve the supplied remote sender label and exact whisper target. | The actual remote label and accepted whisper target formats. |
+| S8 | Async join, chat-frame removal, local channel IDs, own echo under the fixture's routing rules and a capped ping history. | Join, chat visibility, send returns and own echo recorded in the client. |
+| S9 | Both directions, relog and manual rejoin, faction isolation under the fixture's rule, and a successful send with scoped delivery. | Reach by faction, zone and continent, and delivery after relog. |
+| S10 | Party, raid, guild and whisper routes in both directions. Failed and unavailable sends are recorded. | Distribution availability, send returns and delivery in Forever. |
+| S11 | Restriction events and encounter fallback, direct and automatic send gating, queued traffic pauses and resumes. | The conditions under which Forever changes lockdown state in an instance or encounter. |
+| S12 | Both directions for 30 records over channel and whisper. A 600-byte record splits into three packets and reassembles. Throttling, duplicate records, queue invalidation and the 50-record cap are covered. | Server throughput, delays, delivery and disconnect behavior. |
+| S13 | The fixture can return send errors. | Which account types face restrictions and what the client reports. |
+
+The suite is now the prerequisite for M0-13. The live checklist remains available
+for a session with a second player before enabling any feature that needs the
+missing evidence.
