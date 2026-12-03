@@ -23,12 +23,16 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-09 Lockdown watcher and throughput spike | AGENT | 2026-12-03: lockdown and AceComm burst diagnostics added; bundled-library tests with mocked WoW APIs and lint passed, deployed. S11/S12 need M0-10 and M0-12. |
 | `[x]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | 2026-12-03: recorded Player A's checks and the available SavedVariables evidence. Guild, dungeon and network measurements remain open. |
 | `[x]` | M0-11 Network test kit | AGENT | 2026-12-03: built and verified the Forever test ZIP and wrote the N1–N12 checklist. |
-| `[ ]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | |
+| `[~]` | M0-12 In-game session 2 (with a friend) and results | AGENT+USER | 2026-12-03: test build and checklist ready. Waiting for the two-player run, observations and SavedVariables. |
 | `[ ]` | M0-13 Spike decisions and design update | AGENT+USER | |
 | `[ ]` | M0-14 Remove spike code and close M0 | AGENT | |
 
 ## Blockers / notes
 
+- M0-12 needs the N1–N12 observations and both SavedVariables files after the
+  session. Save Player B's file as `..\.cache\waysigns-spike\session2-playerB.lua`
+  and collect Player A's game copy after the final `/reload`. The results are
+  needed to evaluate the public channel in M0-13.
 - M0-11 test ZIP: `..\.cache\release\Waysigns-test\Waysigns-test-8dc364c.zip`.
   The BigWigs packager staged revision `8dc364c`. The archive uses the existing
   MVP libraries from the local deployment. Lint passed. All 62 TOC/XML load
@@ -80,4 +84,3 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
   In-game loading (S1) is still unverified and is scheduled for M0-10.
 - Lint is available via `..\scripts\lint.ps1 -Name Waysigns`; the pinned Windows executable
   is cached under workspace `.cache/tools/` (not tracked). No Lua installation is required.
-- The two-player network test (M0-12) needs the user's friend (full account, same faction).
