@@ -6,14 +6,14 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M1 - Data core (`docs/plan/M1.md`)
-- **Next task:** M1-01 - Initialize and migrate the versioned SavedVariables
+- **Next task:** M1-02 - Define the localized vocabulary
 
 ## M1 tasks
 
 | Status | Task | Type | Result / notes |
 |---|---|---|---|
 | `[x]` | M1-00 Write and review the detailed M1 plan | AGENT+USER | 2026-12-03: user approved the plan and the proposed data and protocol rules. |
-| `[ ]` | M1-01 Initialize and migrate the versioned SavedVariables | AGENT | |
+| `[x]` | M1-01 Initialize and migrate the versioned SavedVariables | AGENT | 2026-12-03: schema 1 defaults and migration verified with real AceDB. Newer saves are left unopened. Four Lua 5.1 tests and lint passed, deployed to Forever. |
 | `[ ]` | M1-02 Define the localized vocabulary | AGENT | |
 | `[ ]` | M1-03 Implement the protocol codec | AGENT | |
 | `[ ]` | M1-04 Store signs, enforce limits and evict expired records | AGENT | |

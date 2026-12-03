@@ -6,18 +6,53 @@ ns.commands = {}
 -- Compat: C_AddOns.GetAddOnMetadata exists on modern clients; the global is the legacy name.
 local GetAddOnMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
 
+local SCHEMA_VERSION = 1
+
 local defaults = {
+	global = {
+		signs = {},
+		tombs = {},
+		blocked = {},
+		hidden = {},
+	},
+	char = {
+		mine = {},
+		voted = {},
+		lastPlaced = 0,
+	},
 	profile = {
 		enabled = true,
+		channels = { party = true, guild = true },
+		minimap = true,
+		radius = 25,
+		minScore = -2,
+		showAuthor = true,
+		sound = false,
 	},
 }
 
 function addon:OnInitialize()
 	-- Runs once, after SavedVariables are loaded.
-	self.db = LibStub("AceDB-3.0"):New("WaysignsDB", defaults, true)
-	-- Clears M0 spike diagnostics. Remove before v1.0.
-	self.db.global.dev = nil
 	self:RegisterChatCommand("waysigns", "HandleSlashCommand")
+
+	local savedGlobal = type(WaysignsDB) == "table" and WaysignsDB.global
+	local version
+	if type(savedGlobal) == "table" then
+		version = rawget(savedGlobal, "version")
+	end
+	if version ~= nil and version ~= 0 and version ~= SCHEMA_VERSION then
+		-- Opening an incompatible save in AceDB can rewrite it on logout.
+		self:SetEnabledState(false)
+		return
+	end
+
+	self.db = LibStub("AceDB-3.0"):New("WaysignsDB", defaults, true)
+	if version ~= SCHEMA_VERSION then
+		local global = self.db.global
+		-- Clears M0 spike diagnostics. Remove before v1.0.
+		global.dev = nil
+		global.version = SCHEMA_VERSION
+	end
 end
 
 function addon:OnEnable()
