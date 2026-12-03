@@ -6,7 +6,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 ## Current
 
 - **Milestone:** M0 - Setup and spikes (`docs/plan/M0.md`)
-- **Next task:** M0-08 - Hidden channel spike
+- **Next task:** M0-09 - Lockdown watcher and throughput spike
 
 ## M0 tasks
 
@@ -19,7 +19,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 | `[x]` | M0-05 Command router and dev probe | AGENT | 2026-12-01: command router and nil-safe client probe added; capped history/error logging and read-only position shortcut verified with mocked APIs, lint clean, deployed. |
 | `[x]` | M0-06 Map and minimap pin spike | AGENT | 2026-12-03: capped persistent test pins, reusable map/minimap frames and bounded nearest-pin distance sampling added; mocked checks and lint passed, deployed. S5/S6 client checks remain in M0-10. |
 | `[x]` | M0-07 Settings panel and Addon Compartment spike | AGENT | 2026-12-03: Settings, Profiles and Addon Compartment wired; mocked checks and lint passed, deployed. S7 remains in M0-10. |
-| `[ ]` | M0-08 Hidden channel spike | AGENT | |
+| `[x]` | M0-08 Hidden channel spike | AGENT | 2026-12-03: temporary channel controls, rate-limited pings and bounded diagnostics added; mocked checks and lint passed, deployed. S8 needs M0-10, S9/S10 need M0-12. |
 | `[ ]` | M0-09 Lockdown watcher and throughput spike | AGENT | |
 | `[ ]` | M0-10 In-game session 1 (solo) and results | AGENT+USER | |
 | `[ ]` | M0-11 Network test kit | AGENT | |
@@ -29,6 +29,12 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M0-08 adds `/waysigns spike chan` (join, leave, name, ping, auto, quiet and status)
+  and `/waysigns spike ping` (party, raid, guild and whisper). The channel defaults
+  to `WaysignsDev1`. `global.dev.chan` records raw API results, channel snapshots,
+  and up to 100 notices, 200 send attempts and 500 received messages. Mocked checks
+  covered event argument order, delayed chat-window removal, the 10-ping and 30 s
+  limits, the lockdown gate and all history caps. All 61 load paths match the deployment.
 - M0-07 adds `/waysigns spike options`, a test toggle, a Profiles subcategory and a
   Compartment click log capped at 10. `global.dev.settings` records the category IDs and
   the last opening path. The mock verified native opening, the AceConfig fallback, combat
