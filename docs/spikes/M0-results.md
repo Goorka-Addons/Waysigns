@@ -84,3 +84,17 @@ evidence. The simulator verifies addon behavior with fixture-defined routing.
   delivery, live messaging restrictions and throughput. Start with a
   20-record reconciliation cap, 5-minute digests and one session per peer pair
   per map per 10 minutes. Revisit the limits with closed-alpha measurements.
+
+## Spike code reference
+
+Commit `92a3c20fa4eef15019f3a0d3021d8bc3bb5a04fe` contains the last version of
+`Dev/` and the automated network suite. To inspect them, run:
+
+```sh
+git show 92a3c20:Dev/ChannelSpike.lua
+git show 92a3c20:tests/network.lua
+```
+
+For live testing, use the same M0 build on both clients. The archived
+`Waysigns-test-8dc364c.zip` from M0-11 contains the spike commands required for
+the N1–N12 checklist.

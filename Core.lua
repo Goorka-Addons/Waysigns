@@ -15,6 +15,8 @@ local defaults = {
 function addon:OnInitialize()
 	-- Runs once, after SavedVariables are loaded.
 	self.db = LibStub("AceDB-3.0"):New("WaysignsDB", defaults, true)
+	-- Clears M0 spike diagnostics. Remove before v1.0.
+	self.db.global.dev = nil
 	self:RegisterChatCommand("waysigns", "HandleSlashCommand")
 end
 

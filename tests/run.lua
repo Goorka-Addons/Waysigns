@@ -22,7 +22,7 @@ function ns.test(name, fn)
 	end
 end
 
-for _, path in ipairs({ "tests/support/wow.lua", "tests/core.lua", "tests/network.lua" }) do
+for _, path in ipairs({ "tests/support/wow.lua", "tests/core.lua" }) do
 	assert(loadfile(path))(ADDON_NAME, ns)
 end
 

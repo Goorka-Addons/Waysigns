@@ -8,8 +8,8 @@ protocol agents follow is in `AGENTS.md` section 1. Current progress: `STATE.md`
 
 | ID | Name | Plan file | Status |
 |---|---|---|---|
-| M0 | Setup and spikes | `M0.md` | in progress |
-| M1 | Data core (Vocab, Codec, Store, tests) | `M1.md` (written in task M1-00) | not started |
+| M0 | Setup and spikes | `M0.md` | done |
+| M1 | Data core (Vocab, Codec, Store, tests) | `M1.md` (written in task M1-00) | in progress |
 | M2 | Composer and display | written in M2-00 | not started |
 | M3 | Network (party/raid, guild and whisper) | written in M3-00 | not started |
 | M4 | Moderation and options | written in M4-00 | not started |
