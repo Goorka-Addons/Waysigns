@@ -5,10 +5,21 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Current
 
-- **Milestone:** M1 - Data core
+- **Milestone:** M1 - Data core (`docs/plan/M1.md`)
 - **Next task:** M1-00 - Write the detailed M1 plan
-- Write `docs/plan/M1.md` using `docs/plan/README.md`, design sections 3, 5–7
-  and 11, and the M0 decisions. The user reviews it before M1-01.
+
+## M1 tasks
+
+| Status | Task | Type | Result / notes |
+|---|---|---|---|
+| `[~]` | M1-00 Write and review the detailed M1 plan | AGENT+USER | 2026-12-03: plan written. Awaiting user review before M1-01. |
+| `[ ]` | M1-01 Initialize and migrate the versioned SavedVariables | AGENT | |
+| `[ ]` | M1-02 Define the localized vocabulary | AGENT | |
+| `[ ]` | M1-03 Implement the protocol codec | AGENT | |
+| `[ ]` | M1-04 Store signs, enforce limits and evict expired records | AGENT | |
+| `[ ]` | M1-05 Apply votes, visibility and author deletions | AGENT+USER | |
+| `[ ]` | M1-06 Add map queries and stable bucket digests | AGENT | |
+| `[ ]` | M1-07 Verify data core and close M1 | AGENT+USER | |
 
 ## M0 tasks
 
@@ -31,6 +42,7 @@ section 1). Markers: `[ ]` to do, `[~]` started/waiting, `[x]` done, `[-]` dropp
 
 ## Blockers / notes
 
+- M1-00 awaits review of the plan and its proposed data and protocol rules.
 - M0-14 smoke test pending: `/reload`, then `/waysigns` should print help
   without a Lua error. SHA256 matched all 60 deployed files.
 - The public channel is deferred to M6 or later. Reach between players and
